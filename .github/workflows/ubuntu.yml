@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - directional-slabs
   pull_request:
 
 env:
