@@ -1998,3 +1998,19 @@ threads still deserves explicit stress testing.
 Do not treat correctness on 9,167 fixed trace boxes
 as a general equivalence theorem or assume the
 predicate-only speedup is a whole-paving speedup.
+
+## 2026-12-22 — propagate safe transpose and exact power-of-two API
+
+Update ss/non from 3e3849d to [fb74a2d](https://github.com/ariadne-cps/nonlinear-programming/commit/fb74a2da02267b5ce29a696b76ad2b615ac5e694),
+which transitively uses Function 27ee6b1, Geometry f14476d and Algebra
+13b7871. All six Nonlinear Programming workflows passed, including the
+Windows regression that previously reported widespread bad allocation.
+Inspect all ten owned C++/Python source, header, binding, test, tutorial
+and benchmark files for the removed global two and transpose API uses.
+The only obsolete two expression is in monotone_reduce: replace
+pow(two, MAX_STEPS) with Ariadne::exp2(MAX_STEPS), which returns the same
+exact TwoExp before conversion to FloatDP. Preserve the threshold,
+rounding mode, iteration budget and all existing monotone tests.
+Keep Benchmarking and Logging pins unchanged: the direct Logging
+convergence check still matches fd10a5a on both paths. No other source
+changes. Constraint Solving qualification remains pending.

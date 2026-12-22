@@ -831,7 +831,7 @@ Bool ConstraintSolver::monotone_reduce(
     Box<UpperIntervalType> subdomain = domain;
 
     static const Int MAX_STEPS = 3;
-    const FloatDP threshold = div(near, lower.width().raw(), FloatDP(pow(two, MAX_STEPS), dp));
+    const FloatDP threshold = div(near, lower.width().raw(), FloatDP(Ariadne::exp2(MAX_STEPS), dp));
     for (Int step = 0; step != MAX_STEPS; ++step) {
         FloatDPUpperBound ub(dp);
         FloatDPUpperInterval ivl(-ub, +ub);
